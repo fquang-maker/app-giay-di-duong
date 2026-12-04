@@ -65,7 +65,7 @@
   .doc table.pagewrap > thead > tr > td, .doc table.pagewrap > tbody > tr > td, .doc table.pagewrap > tfoot > tr > td { padding:0; border:none; }
   .doc .sp { height:0; }
   .doc.paged { padding:0; }
-  .doc .sheet { position:relative; height:296.5mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; }
+  .doc .sheet { position:relative; height:295mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; break-inside:avoid; page-break-inside:avoid; overflow:hidden; }
   .doc .sheet.last { page-break-after:auto; }
   .doc .sheet + .sheet { margin-top:10mm; }
   .doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }
@@ -412,7 +412,7 @@ body { margin:0; background:#fff; }
 .doc table.pagewrap > thead > tr > td, .doc table.pagewrap > tbody > tr > td, .doc table.pagewrap > tfoot > tr > td { padding:0; border:none; }
 .doc .sp { height:0; }
 .doc.paged { padding:0; }
-.doc .sheet { position:relative; height:296.5mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; }
+.doc .sheet { position:relative; height:295mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; break-inside:avoid; page-break-inside:avoid; overflow:hidden; }
 .doc .sheet.last { page-break-after:auto; }
 .doc .sheet + .sheet { margin-top:10mm; }
 .doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }

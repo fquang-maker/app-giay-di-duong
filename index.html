@@ -70,7 +70,6 @@
   .doc .sheet + .sheet { margin-top:10mm; }
   .doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }
   .doc .endfoot .rule { border-top:1pt solid #000; margin-bottom:6px; }
-  .doc .endfoot .pageno { font-size:12pt; }
   .doc.batchdoc { margin-top:18px; }
   .doc.batchdoc.first { margin-top:0; }
   @page { size: A4 portrait; margin: 0; }
@@ -317,7 +316,7 @@ function buildDoc(p, extraClass){
       journeyTableHTML(8),
       journeyTableHTML(4) + tailChunk
     ];
-    const sheets = segs.map((c, i) => `<div class="sheet${i === segs.length - 1 ? " last" : ""}">${c}<div class="endfoot"><div class="rule"></div><div class="pageno">Trang ${i + 1}/${segs.length}</div></div></div>`).join("");
+    const sheets = segs.map((c, i) => `<div class="sheet${i === segs.length - 1 ? " last" : ""}">${c}<div class="endfoot"><div class="rule"></div></div></div>`).join("");
     return `<div class="doc paged${extraClass ? " " + extraClass : ""}">${sheets}</div>`;
   }
   const inner = headChunk + journeyTableHTML(nRows) + tailChunk;
@@ -417,7 +416,6 @@ body { margin:0; background:#fff; }
 .doc .sheet + .sheet { margin-top:10mm; }
 .doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }
 .doc .endfoot .rule { border-top:1pt solid #000; margin-bottom:6px; }
-.doc .endfoot .pageno { font-size:12pt; }
 @page { size:A4 portrait; margin:0; }
 @media print { .doc { width:auto; padding:0 15mm 0 20mm; } .doc .sp { height:20mm; } .doc .sheet, .doc .sheet + .sheet { margin-top:0; } .doc.paged { padding:0; } }
 `;

@@ -285,7 +285,7 @@ function buildDoc(p, extraClass){
     <p>Được cử đi công tác tại: <span class="fill">${esc(noiCT)}</span></p>
     <p>Theo công lệnh (hoặc giấy giới thiệu) số ${so ? `<span class="fill">${esc(so)}</span>` : "...."} ${dstr($("f_conglenh_ngay").value)}.</p>
     <p>Từ ${dstr($("f_tu").value)} đến ${dstr($("f_den").value)}.</p>
-    <div class="signblock"><i>${dstr($("f_ngayky").value).replace(/^ngày/,"Ngày")}</i>${$("f_signer").value === "ht" ? '<div class="role">Hiệu trưởng</div>' : '<div class="role">TL. Hiệu trưởng</div><div class="role">KT. Trưởng phòng TC-HC</div><div class="role">Phó Trưởng phòng TC-HC</div>'}<div style="height:62px"></div><div class="signame">${$("f_signer").value === "ht" ? "Trương Tấn Quân" : "Nguyễn Thanh Hùng"}</div></div>
+    <div class="signblock"><i>${dstr($("f_ngayky").value).replace(/^ngày/,"Ngày")}</i>${$("f_signer").value === "ht" ? '<div class="role">Hiệu trưởng</div>' : '<div class="role">TL. Hiệu trưởng</div><div class="role">KT. Trưởng phòng TC-HC</div><div class="role">Phó Trưởng phòng</div>'}<div style="height:62px"></div><div class="signame">${$("f_signer").value === "ht" ? "Trương Tấn Quân" : "Nguyễn Thanh Hùng"}</div></div>
     <div class="clear"></div>
     <h3 class="sec">Tiền ứng trước</h3>
     <p>Lương...........................................đ</p>

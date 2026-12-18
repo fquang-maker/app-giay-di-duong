@@ -68,8 +68,6 @@
   .doc .sheet { position:relative; height:273mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; break-inside:avoid; page-break-inside:avoid; overflow:hidden; }
   .doc .sheet.last { page-break-after:auto; }
   .doc .sheet + .sheet { margin-top:10mm; }
-  .doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }
-  .doc .endfoot .rule { border-top:1pt solid #000; margin-bottom:6px; }
   .doc.batchdoc { margin-top:18px; }
   .doc.batchdoc.first { margin-top:0; }
   @page { size: A4 portrait; margin: 0; }
@@ -110,12 +108,13 @@
     <h2>2. Thông tin chuyến công tác</h2>
     <div class="row2">
       <div><label>Số giấy (= số công lệnh)</label><input id="f_so" placeholder="Ví dụ: 125"></div>
-      <div><label>Ngày ký giấy</label><input id="f_ngayky" type="date"></div>
+      <div><label>Ngày ký giấy</label><div style="display:flex;gap:6px"><input id="f_ngayky" type="date" style="flex:1;min-width:0"><button type="button" class="btn" id="btnToday" style="background:#e8edf9;color:#243e93;padding:8px 10px;flex:none">Hôm nay</button></div></div>
     </div>
     <label>Người ký duyệt</label>
     <select id="f_signer">
       <option value="tl">TL. Hiệu trưởng, KT. Trưởng phòng TC-HC — Phó Trưởng phòng Nguyễn Thanh Hùng</option>
       <option value="ht">Hiệu trưởng Trương Tấn Quân</option>
+      <option value="htblank">Hiệu trưởng (để trống tên người ký)</option>
     </select>
     <label>Số nơi đến công tác</label>
     <select id="f_ndest">
@@ -285,7 +284,7 @@ function buildDoc(p, extraClass){
     <p>Được cử đi công tác tại: <span class="fill">${esc(noiCT)}</span></p>
     <p>Theo công lệnh (hoặc giấy giới thiệu) số ${so ? `<span class="fill">${esc(so)}</span>` : "...."} ${dstr($("f_conglenh_ngay").value)}.</p>
     <p>Từ ${dstr($("f_tu").value)} đến ${dstr($("f_den").value)}.</p>
-    <div class="signblock"><i>${dstr($("f_ngayky").value).replace(/^ngày/,"Ngày")}</i>${$("f_signer").value === "ht" ? '<div class="role">Hiệu trưởng</div>' : '<div class="role">TL. Hiệu trưởng</div><div class="role">KT. Trưởng phòng TC-HC</div><div class="role">Phó Trưởng phòng</div>'}<div style="height:62px"></div><div class="signame">${$("f_signer").value === "ht" ? "Trương Tấn Quân" : "Nguyễn Thanh Hùng"}</div></div>
+    <div class="signblock"><i>${dstr($("f_ngayky").value).replace(/^ngày/,"Ngày")}</i>${($("f_signer").value === "ht" || $("f_signer").value === "htblank") ? '<div class="role">Hiệu trưởng</div>' : '<div class="role">TL. Hiệu trưởng</div><div class="role">KT. Trưởng phòng TC-HC</div><div class="role">Phó Trưởng phòng</div>'}<div style="height:62px"></div><div class="signame">${$("f_signer").value === "ht" ? "Trương Tấn Quân" : ($("f_signer").value === "htblank" ? "" : "Nguyễn Thanh Hùng")}</div></div>
     <div class="clear"></div>
     <h3 class="sec">Tiền ứng trước</h3>
     <p>Lương...........................................đ</p>
@@ -316,7 +315,7 @@ function buildDoc(p, extraClass){
       journeyTableHTML(8),
       journeyTableHTML(4) + tailChunk
     ];
-    const sheets = segs.map((c, i) => `<div class="sheet${i === segs.length - 1 ? " last" : ""}">${c}<div class="endfoot"><div class="rule"></div></div></div>`).join("");
+    const sheets = segs.map((c, i) => `<div class="sheet${i === segs.length - 1 ? " last" : ""}">${c}</div>`).join("");
     return `<div class="doc paged${extraClass ? " " + extraClass : ""}">${sheets}</div>`;
   }
   const inner = headChunk + journeyTableHTML(nRows) + tailChunk;
@@ -414,8 +413,6 @@ body { margin:0; background:#fff; }
 .doc .sheet { position:relative; height:273mm; box-sizing:border-box; padding:20mm 15mm 20mm 20mm; page-break-after:always; background:#fff; break-inside:avoid; page-break-inside:avoid; overflow:hidden; }
 .doc .sheet.last { page-break-after:auto; }
 .doc .sheet + .sheet { margin-top:10mm; }
-.doc .endfoot { position:absolute; left:20mm; right:15mm; bottom:7mm; text-align:center; }
-.doc .endfoot .rule { border-top:1pt solid #000; margin-bottom:6px; }
 @page { size:A4 portrait; margin:0; }
 @media print { .doc { width:auto; padding:0 15mm 0 20mm; } .doc .sp { height:20mm; } .doc .sheet, .doc .sheet + .sheet { margin-top:0; } .doc.paged { padding:0; } }
 `;
@@ -439,6 +436,7 @@ renderBatch();
 // ----- Gắn sự kiện -----
 ["f_so","f_ngayky","f_conglenh_ngay","f_tu","f_den"].forEach(id => $(id).addEventListener("input", render));
 $("f_signer").addEventListener("change", render);
+$("btnToday").addEventListener("click", () => { const t = new Date(); $("f_ngayky").value = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0"); render(); });
 $("f_mau").addEventListener("change", render);
 $("f_ndest").addEventListener("change", () => { buildDest(); render(); });
 

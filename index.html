@@ -105,7 +105,14 @@
     <button class="btn btn-primary" id="btnFind">Tra cứu và điền vào mẫu</button>
     <div id="personBox"></div>
 
-    <h2>2. Thông tin chuyến công tác</h2>
+    <h2>2. Thêm người đi công tác (ký hàng loạt)</h2>
+    <p class="hint">Tra cứu người ở mục 1 rồi bấm nút dưới để thêm vào danh sách, rồi tra cứu tiếp người kế tiếp. Thông tin chuyến công tác, mẫu giấy và người ký duyệt ở các mục dưới dùng chung cho cả loạt.</p>
+    <button class="btn" id="btnAddBatch" style="background:#e8edf9;color:#243e93;width:100%">＋ Thêm người đang chọn vào danh sách</button>
+    <div id="batchBox"></div>
+    <button class="btn btn-print" id="btnPrintBatch">🖨 In hàng loạt (0 người)</button>
+    <button class="btn" id="btnZipBatch" style="background:#243e93;color:#fff;width:100%;margin-top:8px">⬇ Tải file từng người (.zip)</button>
+
+    <h2>3. Thông tin chuyến công tác</h2>
     <div class="row2">
       <div><label>Số giấy (= số công lệnh)</label><input id="f_so" placeholder="Ví dụ: 125"></div>
       <div><label>Ngày ký giấy</label><div style="display:flex;gap:6px"><input id="f_ngayky" type="date" style="flex:1;min-width:0"><button type="button" class="btn" id="btnToday" style="background:#e8edf9;color:#243e93;padding:8px 10px;flex:none">Hôm nay</button></div></div>
@@ -130,7 +137,7 @@
       <div><label>Đến ngày</label><input id="f_den" type="date"></div>
     </div>
 
-    <h2>3. Mẫu giấy</h2>
+    <h2>4. Mẫu giấy</h2>
     <label>Chọn mẫu theo file đã duyệt</label>
     <select id="f_mau">
       <option value="5">Mẫu 2 trang — 5 chặng (file mẫu gốc)</option>
@@ -141,12 +148,6 @@
     <button class="btn btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
     <p class="hint">Khi in, chọn khổ A4, tỉ lệ 100%. App đã tắt sẵn phần đầu trang và chân trang của trình duyệt (ngày tháng, địa chỉ file, số trang) nên bản in ra chỉ có nội dung tờ giấy. Phần xem trước bên phải là đúng nội dung sẽ in.</p>
 
-    <h2>4. Ký hàng loạt</h2>
-    <p class="hint">Tra cứu từng người ở mục 1 rồi bấm nút dưới để thêm vào danh sách. Thông tin chuyến công tác, mẫu giấy và người ký duyệt ở trên dùng chung cho cả loạt.</p>
-    <button class="btn" id="btnAddBatch" style="background:#e8edf9;color:#243e93;width:100%">＋ Thêm người đang chọn vào danh sách</button>
-    <div id="batchBox"></div>
-    <button class="btn btn-print" id="btnPrintBatch">🖨 In hàng loạt (0 người)</button>
-    <button class="btn" id="btnZipBatch" style="background:#243e93;color:#fff;width:100%;margin-top:8px">⬇ Tải file từng người (.zip)</button>
   </div>
 
   <div class="preview" id="preview"></div>

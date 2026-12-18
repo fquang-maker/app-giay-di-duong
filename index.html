@@ -130,8 +130,6 @@
       <option value="3">3 Tỉnh/Thành</option>
     </select>
     <div id="destBox"></div>
-    <label>Ngày công lệnh / giấy giới thiệu</label>
-    <input id="f_conglenh_ngay" type="date">
     <div class="row2">
       <div><label>Từ ngày</label><input id="f_tu" type="date"></div>
       <div><label>Đến ngày</label><input id="f_den" type="date"></div>
@@ -283,7 +281,7 @@ function buildDoc(p, extraClass){
     <p>Cấp cho: <span class="fill">${esc(name)}</span></p>
     <p>Chức vụ: ${esc(pos)}</p>
     <p>Được cử đi công tác tại: <span class="fill">${esc(noiCT)}</span></p>
-    <p>Theo công lệnh (hoặc giấy giới thiệu) số ${so ? `<span class="fill">${esc(so)}</span>` : "...."} ${dstr($("f_conglenh_ngay").value)}.</p>
+    <p>Theo công lệnh (hoặc giấy giới thiệu) số ${so ? `<span class="fill">${esc(so)}</span>` : "...."} ${dstr($("f_ngayky").value)}.</p>
     <p>Từ ${dstr($("f_tu").value)} đến ${dstr($("f_den").value)}.</p>
     <div class="signblock"><i>${dstr($("f_ngayky").value).replace(/^ngày/,"Ngày")}</i>${($("f_signer").value === "ht" || $("f_signer").value === "htblank") ? '<div class="role">Hiệu trưởng</div>' : '<div class="role">TL. Hiệu trưởng</div><div class="role">KT. Trưởng phòng TC-HC</div><div class="role">Phó Trưởng phòng</div>'}<div style="height:62px"></div><div class="signame">${$("f_signer").value === "ht" ? "Trương Tấn Quân" : ($("f_signer").value === "htblank" ? "" : "Nguyễn Thanh Hùng")}</div></div>
     <div class="clear"></div>
@@ -435,7 +433,7 @@ $("btnZipBatch").addEventListener("click", () => {
 renderBatch();
 
 // ----- Gắn sự kiện -----
-["f_so","f_ngayky","f_conglenh_ngay","f_tu","f_den"].forEach(id => $(id).addEventListener("input", render));
+["f_so","f_ngayky","f_tu","f_den"].forEach(id => $(id).addEventListener("input", render));
 $("f_signer").addEventListener("change", render);
 $("btnToday").addEventListener("click", () => { const t = new Date(); $("f_ngayky").value = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0"); render(); });
 $("f_mau").addEventListener("change", render);
